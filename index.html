@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Generador de Módulos PNFT 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header>
+    <h1><i class="fas fa-robot"></i> Generador de Módulos PNFT 2026</h1>
+    <p class="subtitle">Herramienta interactiva - Preescolar a Noveno</p>
+    <div class="header-actions">
+      <button id="toggleDarkMode" class="dark-mode-btn" aria-label="Alternar modo oscuro">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </header>
+  <div class="container">
+    <!-- Paso 0: Portada -->
+    <div class="step active" id="step0">
+      <div class="portada">
+        <h1>🎓 Programa Nacional de Formación Tecnológica</h1>
+        <p>Ministerio de Educación Pública - Costa Rica<br>Dirección de Recursos Tecnológicos en Educación</p>
+        <img src="portada-modulo.jpg" alt="Estudiantes aprendiendo informática en el aula" />
+        <p style="font-size: 18px; margin-top: 20px;">Diseña módulos pedagógicos alineados con el <strong>Itinerario General de Saberes 2026</strong></p>
+        <p style="font-size: 14px; opacity: 0.85; margin-top: 10px; font-style: italic;">
+          <strong>Creado por:</strong> Kevin — Asesor Nacional de Informática Educativa
+        </p>
+        <div style="margin: 20px 0;">
+          <button onclick="cargarGuardado()" class="btn-secundario">
+            <i class="fas fa-folder-open"></i> Cargar módulo guardado (.json)
+          </button>
+        </div>
+        <button onclick="nextStep()" class="btn-inicio">
+          <i class="fas fa-play"></i> Comenzar →
+        </button>
+      </div>
+    </div>
+
+    <!-- Paso 1: Ciclo -->
+    <div class="step" id="step1">
+      <h2><i class="fas fa-layer-group"></i> 1. Elige el ciclo</h2>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="radio" name="ciclo" value="primaria"> Primaria (Preescolar - 6°)</label>
+        <label class="checkbox-item"><input type="radio" name="ciclo" value="secundaria"> Secundaria (7° - 9°)</label>
+      </div>
+      <div class="btn-group">
+        <button onclick="prevStep()" class="secondary">⬅️ Anterior</button>
+        <button onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Paso 2: Nivel -->
+    <div class="step" id="step2">
+      <h2><i class="fas fa-graduation-cap"></i> 2. Elige el nivel educativo</h2>
+      <div class="checkbox-group" id="niveles"></div>
+      <div class="btn-group">
+        <button onclick="prevStep()" class="secondary">⬅️ Anterior</button>
+        <button onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Paso 3: Módulos -->
+    <div class="step" id="step3">
+      <h2><i class="fas fa-book-open"></i> 3. Selecciona los módulos a integrar</h2>
+      <p><strong>Nivel seleccionado:</strong> <span id="nivel-seleccionado" style="color:#003366; font-weight:600;"></span></p>
+      <div class="checkbox-group" style="margin: 20px 0;">
+        <label class="checkbox-item">
+          <input type="checkbox" name="modulo" value="1"> Módulo 1
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" name="modulo" value="2"> Módulo 2
+        </label>
+      </div>
+      <div class="btn-group">
+        <button onclick="prevStep()" class="secondary">⬅️ Anterior</button>
+        <button onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Paso 4: Saberes Conceptuales -->
+    <div class="step" id="step4">
+      <h2><i class="fas fa-lightbulb"></i> 4. Saberes Conceptuales de los Módulos Seleccionados</h2>
+      <p><strong>Módulos seleccionados:</strong> <span id="modulo-seleccionado" style="color:#003366; font-weight:600;"></span></p>
+      <div class="checkbox-group" id="conceptuales"></div>
+      <div class="btn-group">
+        <button onclick="prevStep()" class="secondary">⬅️ Anterior</button>
+        <button onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Paso 5: Indicadores de Logro -->
+    <div class="step" id="step5">
+      <h2><i class="fas fa-check-circle"></i> 5. Indicadores de Logro</h2>
+      <p>Selecciona los indicadores que trabajarás:</p>
+      <div class="indicadores-container" id="indicadores"></div>
+      <div class="warning" id="indicador-warning" style="display: none;">⚠️ Debes seleccionar al menos un indicador.</div>
+      <div class="btn-group">
+        <button onclick="prevStep()" class="secondary">⬅️ Anterior</button>
+        <button onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Paso 6: Saberes Procedimentales y Actitudinales -->
+    <div class="step" id="step6">
+      <h2><i class="fas fa-brain"></i> 6. Saberes Procedimentales y Actitudinales</h2>
+      <p>Selecciona los que trabajarás:</p>
+      <h3>Saberes Procedimentales</h3>
+      <div class="checkbox-group" id="procedimentales">
+        <label class="checkbox-item"><input type="checkbox" value="Reconoce patrones"> Reconoce patrones</label>
+        <label class="checkbox-item"><input type="checkbox" value="Abstrae"> Abstrae</label>
+        <label class="checkbox-item"><input type="checkbox" value="Generaliza"> Generaliza</label>
+        <label class="checkbox-item"><input type="checkbox" value="Transfiere"> Transfiere</label>
+        <label class="checkbox-item"><input type="checkbox" value="Modulariza"> Modulariza</label>
+        <label class="checkbox-item"><input type="checkbox" value="Formula algoritmos"> Formula algoritmos</label>
+        <label class="checkbox-item"><input type="checkbox" value="Remezcla"> Remezcla</label>
+        <label class="checkbox-item"><input type="checkbox" value="Depura"> Depura</label>
+        <label class="checkbox-item"><input type="checkbox" value="Programa"> Programa</label>
+        <label class="checkbox-item"><input type="checkbox" value="Comunica"> Comunica</label>
+        <label class="checkbox-item"><input type="checkbox" value="Colabora"> Colabora</label>
+        <label class="checkbox-item"><input type="checkbox" value="Piensa de forma creativa"> Piensa de forma creativa</label>
+        <label class="checkbox-item"><input type="checkbox" value="Maneja las tecnologías de forma ética y segura"> Maneja las tecnologías de forma ética y segura</label>
+      </div>
+      <h3>Saberes Actitudinales</h3>
+      <div class="checkbox-group" id="actitudinales">
+        <label class="checkbox-item"><input type="checkbox" value="Gusto por la precisión"> Gusto por la precisión</label>
+        <label class="checkbox-item"><input type="checkbox" value="Aprender del error"> Aprender del error</label>
+        <label class="checkbox-item"><input type="checkbox" value="Flexibilidad para manejar problemas"> Flexibilidad para manejar problemas</label>
+        <label class="checkbox-item"><input type="checkbox" value="Tolerancia a la frustración"> Tolerancia a la frustración</label>
+      </div>
+      <div class="btn-group">
+        <button onclick="prevStep()" class="secondary">⬅️ Anterior</button>
+        <button onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Paso 7: Ejes Transversales -->
+    <div class="step" id="step7">
+      <h2><i class="fas fa-network-wired"></i> 7. Ejes Transversales</h2>
+      <div class="checkbox-group" id="ejes">
+        <label class="checkbox-item"><input type="checkbox" value="pensamiento"> Pensamiento computacional</label>
+        <label class="checkbox-item"><input type="checkbox" value="ciudadania"> Ciudadanía y ética digital</label>
+        <label class="checkbox-item"><input type="checkbox" value="emprendimiento"> Emprendimiento e innovación</label>
+      </div>
+      <div class="btn-group">
+        <button onclick="prevStep()" class="secondary">⬅️ Anterior</button>
+        <button onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Paso 8: Metodología -->
+    <div class="step" id="step8">
+      <h2><i class="fas fa-flask"></i> 8. Elige una metodología activa</h2>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="radio" name="metodologia" value="design"> Design Thinking</label>
+        <label class="checkbox-item"><input type="radio" name="metodologia" value="retos"> Aprendizaje Basado en Retos</label>
+        <label class="checkbox-item"><input type="radio" name="metodologia" value="juegos"> Aprendizaje Basado en Juegos</label>
+      </div>
+      <div class="btn-group">
+        <button onclick="prevStep()" class="secondary">⬅️ Anterior</button>
+        <button onclick="nextStep()">Generar Módulo →</button>
+      </div>
+    </div>
+
+    <!-- Resultado final -->
+    <div class="step" id="step9">
+      <h2><i class="fas fa-cube"></i> 9. Módulo Pedagógico Integrado</h2>
+      <div id="contenido-para-pdf">
+        <div class="resumen-seleccion">
+          <p><strong>Ciclo:</strong> <span id="resumen-ciclo"></span></p>
+          <p><strong>Nivel:</strong> <span id="resumen-nivel"></span></p>
+          <p><strong>Módulos integrados:</strong> <span id="resumen-modulos"></span></p>
+          <p><strong>Saberes conceptuales seleccionados:</strong> <span id="resumen-saberes"></span></p>
+          <p><strong>Metodología:</strong> <span id="resumen-metodologia"></span></p>
+        </div>
+        <div class="result">
+          <h3>🎯 Indicadores de Logro</h3>
+          <ul id="finalIndicadores"></ul>
+          <h3>🧠 Saberes Conceptuales, Procedimentales y Actitudinales</h3>
+          <table>
+            <tr><th>Saberes Conceptuales</th><td id="finalSaberes"></td></tr>
+            <tr><th>Saberes Procedimentales</th><td id="finalProcedimentales"></td></tr>
+            <tr><th>Saberes Actitudinales</th><td id="finalActitudinales"></td></tr>
+            <tr><th>Ejes Transversales</th><td id="finalEjes"></td></tr>
+            <tr><th>Metodología</th><td id="finalMetodologia"></td></tr>
+          </table>
+          <div class="expander" onclick="toggleExpand('proyectos')">
+            <i class="fas fa-chevron-right"></i> 🚀 Mostrar prototipos de proyectos
+          </div>
+          <div class="expander-content" id="proyectos" style="display: none;">
+            <div id="finalProjects"></div>
+          </div>
+          <!-- Botones de Copilot -->
+          <div class="copilot-buttons" style="margin-top: 20px;">
+            <button onclick="generateCopilot()" class="copilot">
+              <i class="fas fa-magic"></i> 🤖 Copilot Educativo (Interno)
+            </button>
+            <button onclick="abrirCopilot()" class="copilot-externo">
+              <i class="fas fa-external-link-alt"></i> 📘 Preguntar a Copilot (Externo)
+            </button>
+          </div>
+          <div id="copilotOutput" class="copilot-suggestions" style="display: none;"></div>
+        </div>
+      </div>
+      <!-- Acciones: guardar, compartir -->
+      <div class="share-actions" style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button onclick="guardarModulo()" class="btn-guardar">
+          <i class="fas fa-save"></i> Guardar módulo (.json + .pdf)
+        </button>
+        <button onclick="compartirWhatsApp()" class="btn-compartir">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </button>
+        <button onclick="compartirCorreo()" class="btn-compartir">
+          <i class="fas fa-envelope"></i> Correo
+        </button>
+      </div>
+      <div class="btn-group" style="margin-top: 20px;">
+        <button onclick="prevStep()" class="secondary">⬅️ Regresar</button>
+        <button onclick="mostrarArquitectura()" class="secondary">
+          <i class="fas fa-sitemap"></i> 🗺️ Ver Esquema Arquitectónico
+        </button>
+        <button onclick="window.print()"><i class="fas fa-print"></i> Imprimir / Guardar como PDF</button>
+      </div>
+    </div>
+  </div>
+  <footer style="text-align: center; margin-top: 50px; color: #666; padding: 20px; font-size: 14px; border-top: 1px solid #e0e0e0;">
+    © 2026 Ministerio de Educación Pública - Costa Rica | Dirección de Recursos Tecnológicos en Educación<br>
+    <small>Fuente: Itinerario General de Saberes 2026, Malla PNFT 2023</small><br>
+    <small><strong>Creado por:</strong> Kevin — Asesor Nacional de Informática Educativa</small>
+  </footer>
+  <!-- Librerías externas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
